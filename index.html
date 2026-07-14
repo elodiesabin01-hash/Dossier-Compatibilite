@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr" style="background:#EDF0E1;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Dossier de compatibilité / Élodie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,72,400;0,72,500;1,72,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light only;
+    --ink:#EDF0E1;
+    --ivory:#3D4C2C;
+    --ivory-dim:#6B7A54;
+    --bronze:#44532F;
+    --bronze-dim:#6E7C55;
+    --line:rgba(35,43,27,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  #page-card{ background-color:#FFFFFF !important; margin:14px; border-radius:22px; box-shadow:0 24px 60px -24px rgba(61,76,44,0.28); overflow:hidden; }
+  @media (min-width:600px){ #page-card{ margin:28px auto; max-width:780px; } }
+  h1,h2,h3,.serif{ font-family:'Newsreader', serif; font-weight:400; text-wrap:balance; }
+  p{ text-wrap:pretty; }
+  .wrap{ max-width:720px; margin:0 auto; padding:0 28px; }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--bronze); outline-offset:3px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    padding:120px 0 80px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--bronze);
+    margin-bottom:28px;
+    opacity:0;
+    animation:fadeUp 0.9s ease forwards 0.1s;
+  }
+  .hero h1{
+    font-size:clamp(48px, 9vw, 92px);
+    line-height:0.98;
+    letter-spacing:-0.01em;
+    color:var(--ivory);
+    opacity:0;
+    animation:fadeUp 0.9s ease forwards 0.25s;
+  }
+  .hero h1 em{ font-style:italic; color:var(--bronze); }
+  .hero .sub{
+    margin-top:28px;
+    max-width:480px;
+    font-size:17px;
+    color:var(--ivory-dim);
+    opacity:0;
+    animation:fadeUp 0.9s ease forwards 0.4s;
+  }
+
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- INTRO ---------- */
+  .intro{ padding:100px 0; border-bottom:1px solid var(--line); }
+  .intro p{ font-size:clamp(20px,3vw,26px); font-family:'Newsreader',serif; color:var(--ivory); line-height:1.5; }
+  .intro p + p{ margin-top:24px; color:var(--ivory-dim); font-size:16px; font-family:'Inter',sans-serif; }
+
+  /* ---------- PROCESS ---------- */
+  .process{ padding:100px 0; border-bottom:1px solid var(--line); }
+  .section-label{
+    font-size:12px; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--bronze); margin-bottom:16px;
+  }
+  .process h2{ font-size:clamp(30px,4vw,42px); margin-bottom:64px; color:var(--ivory); }
+  .step{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:20px;
+    padding:28px 0;
+    border-top:1px solid var(--line);
+  }
+  .step:last-child{ border-bottom:1px solid var(--line); }
+  .step .num{ font-family:'Newsreader',serif; font-size:20px; color:var(--bronze-dim); }
+  .step h3{ font-size:19px; color:var(--ivory); margin-bottom:8px; font-weight:500; }
+  .step p{ font-size:15px; color:var(--ivory-dim); max-width:440px; }
+
+  /* ---------- CRITERES ---------- */
+  .criteres{ padding:100px 0; border-bottom:1px solid var(--line); }
+  .criteres h2{ font-size:clamp(30px,4vw,42px); margin-bottom:16px; }
+  .criteres .lead{ color:var(--ivory-dim); max-width:480px; margin-bottom:48px; font-size:16px; }
+  .tag-grid{ display:flex; flex-wrap:wrap; gap:12px; }
+  .tag{
+    border:1px solid var(--line);
+    padding:12px 20px;
+    border-radius:100px;
+    font-size:14px;
+    color:var(--ivory);
+    transition:border-color .3s, color .3s;
+  }
+  .tag:hover{ border-color:var(--bronze); color:var(--bronze); }
+
+  /* ---------- CTA ---------- */
+  .cta{ padding:120px 0 140px; text-align:center; }
+  .cta h2{ font-size:clamp(32px,5vw,52px); margin-bottom:20px; }
+  .cta p{ color:var(--ivory-dim); max-width:420px; margin:0 auto 44px; font-size:16px; }
+  .btn{
+    display:inline-block;
+    background:var(--bronze);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    padding:18px 40px;
+    border-radius:100px;
+    text-decoration:none;
+    letter-spacing:0.02em;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 12px 30px -8px rgba(68,83,47,0.45); }
+  .cta .note{ margin-top:28px; font-size:13px; color:var(--ivory-dim); opacity:0.7; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:40px 0 60px; border-top:1px solid var(--line); }
+  footer p{ font-size:12px; color:var(--ivory-dim); letter-spacing:0.03em; }
+
+  .reveal{ opacity:0; transform:translateY(20px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body style="background:#EDF0E1; color:#3D4C2C;">
+<div id="page-card" style="background-color:#FFFFFF !important;">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Dossier de compatibilité / Élodie</div>
+    <h1>Se rencontrer vraiment,<br>avant de <em>se rencontrer</em>.</h1>
+    <p class="sub">Moi, c'est Élodie. Ce dossier sert à vérifier, simplement et honnêtement, si toi et moi on se répond.</p>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <p class="reveal">Je suis précise, pas difficile par caprice — j'ai déjà perdu du temps avec l'à-peu-près.</p>
+    <p class="reveal">Un filtre honnête, écrit avec plaisir : motivé, structuré, sincère — ça te ressemblera. Sinon, passe ton chemin.</p>
+    <p class="reveal">La sélection va dans les deux sens. Je réponds moi aussi à ces mêmes questions, à ma façon.</p>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <div class="section-label reveal">Le processus</div>
+    <h2 class="reveal">Quatre étapes, dans cet ordre — sans raccourci.</h2>
+
+    <div class="step reveal"><div class="num">01</div><div><h3>Dossier écrit</h3><p>15 minutes, sincères. Qui tu es, ce que tu cherches.</p></div></div>
+    <div class="step reveal"><div class="num">02</div><div><h3>Lecture &amp; sélection</h3><p>Chaque dossier lu personnellement, sans réponse automatique.</p></div></div>
+    <div class="step reveal"><div class="num">03</div><div><h3>Échange vérifié</h3><p>Un échange écrit, puis un appel vidéo, avant toute rencontre.</p></div></div>
+    <div class="step reveal"><div class="num">04</div><div><h3>Rencontre</h3><p>Un lieu public, choisi par moi. Ça commence vraiment ici.</p></div></div>
+  </div>
+</section>
+
+<section class="criteres">
+  <div class="wrap">
+    <div class="section-label reveal">Ce qui compte, pour moi</div>
+    <h2 class="reveal">Les repères qui comptent vraiment.</h2>
+    <p class="lead reveal">En surface, ce que j'observe :</p>
+    <div class="tag-grid reveal">
+      <span class="tag">Hygiène de vie</span>
+      <span class="tag">Rapport au corps &amp; au sport</span>
+      <span class="tag">Place de la spiritualité</span>
+      <span class="tag">Rapport à l'engagement</span>
+      <span class="tag">Curiosité intellectuelle</span>
+      <span class="tag">Humour &amp; second degré</span>
+      <span class="tag">Rapport à la vérité</span>
+      <span class="tag">Constance</span>
+      <span class="tag">Relation à la famille</span>
+      <span class="tag">Qualité de l'entourage</span>
+      <span class="tag">Goût pour la danse</span>
+      <span class="tag">Ancrage géographique &amp; projection à 5 ans</span>
+      <span class="tag">Langage de l'amour</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="section-label reveal">Dossier</div>
+    <h2 class="reveal">Le dossier t'attend.</h2>
+    <p class="reveal">Quinze minutes. Honnêtes. Le reste dépendra de toi.</p>
+    <a href="https://tally.so/r/pb1PGV" target="_blank" rel="noopener" class="btn reveal" id="apply-link">Déposer mon dossier</a>
+    <p class="note reveal">Tes réponses ne sont visibles que par moi. Aucun dossier n'est publié ni partagé.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Élodie — dossier de compatibilité. Toute réponse fantaisiste ou automatisée sera écartée sans notification.</p>
+  </div>
+</footer>
+</div>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
